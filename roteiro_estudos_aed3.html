@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiro de Estudos - AED III | Prova Final</title>
+    <style>
+        :root {
+            --primary: #2D8C46;
+            --primary-dark: #1a5c2d;
+            --secondary: #C41E3A;
+            --bg-light: #f8f9fa;
+            --bg-dark: #1a1a2e;
+            --text-dark: #212529;
+            --text-light: #f8f9fa;
+            --border: #dee2e6;
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .alert {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        nav#sumario {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        nav#sumario h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        nav#sumario ul {
+            list-style: none;
+            columns: 2;
+            column-gap: 40px;
+        }
+
+        nav#sumario li {
+            margin: 8px 0;
+            break-inside: avoid;
+        }
+
+        nav#sumario a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 8px 15px;
+            display: block;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        nav#sumario a:hover {
+            background: var(--bg-light);
+            border-left-color: var(--primary);
+            color: var(--primary);
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        section h3 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin: 25px 0 15px 0;
+        }
+
+        section h4 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin: 20px 0 10px 0;
+        }
+
+        .cronograma {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dia {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .dia:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .dia.revisao {
+            border-left-color: var(--warning);
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+        }
+
+        .dia.prova {
+            border-left-color: var(--secondary);
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffcdd2 100%);
+        }
+
+        .dia h4 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .dia.revisao h4 {
+            color: #856404;
+        }
+
+        .dia.prova h4 {
+            color: var(--secondary);
+        }
+
+        .dia ul {
+            margin-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .dia li {
+            margin: 5px 0;
+        }
+
+        .teoria {
+            background: #f0f7f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .formula {
+            background: #e8f4fc;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid var(--info);
+            overflow-x: auto;
+        }
+
+        .exercicio {
+            background: #fff8e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--warning);
+        }
+
+        .exercicio h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .resolucao {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--success);
+        }
+
+        .resolucao h5 {
+            color: var(--success);
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+        }
+
+        .inline-code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .dica {
+            background: #e3f2fd;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--info);
+        }
+
+        .dica::before {
+            content: "💡 ";
+        }
+
+        .importante {
+            background: #ffebee;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .importante::before {
+            content: "⚠️ ";
+        }
+
+        .arvore-visual {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre;
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            nav#sumario ul {
+                columns: 1;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .cronograma {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Roteiro de Estudos - AED III</h1>
+        <p>Algoritmos e Estruturas de Dados III | IFSULDEMINAS</p>
+        <p>Prova Final: 12 de Janeiro de 2026</p>
+    </header>
+
+    <div class="container">
+        <div class="alert">
+            Periodo de Estudos: 20/12/2025 a 11/01/2026 (23 dias)
+        </div>
+
+        <!-- SUMARIO -->
+        <nav id="sumario">
+            <h2>Sumario</h2>
+            <ul>
+                <li><a href="#cronograma">1. Cronograma de Estudos</a></li>
+                <li><a href="#avl">2. Arvores AVL</a></li>
+                <li><a href="#rubro-negra">3. Arvores Rubro-Negra</a></li>
+                <li><a href="#arvore-b">4. Arvores B</a></li>
+                <li><a href="#splay">5. Splay Trees</a></li>
+                <li><a href="#hash">6. Tabelas Hash</a></li>
+                <li><a href="#stl">7. Estruturas C++ STL</a></li>
+                <li><a href="#arquivos">8. Manipulacao de Arquivos</a></li>
+                <li><a href="#compactacao">9. Compactacao de Arquivos</a></li>
+                <li><a href="#criptografia">10. Criptografia</a></li>
+                <li><a href="#backtracking">11. Backtracking</a></li>
+                <li><a href="#mochila">12. Problema da Mochila</a></li>
+                <li><a href="#exercicios-resolvidos">13. Exercicios Resolvidos</a></li>
+                <li><a href="#exercicios-extras">14. Exercicios Extras</a></li>
+                <li><a href="#checklist">15. Checklist Final</a></li>
+            </ul>
+        </nav>
+
+        <!-- CRONOGRAMA -->
+        <section id="cronograma">
+            <h2>1. Cronograma de Estudos (20/12 a 11/01)</h2>
+            <p>Plano de estudos organizado em 23 dias para cobrir toda a materia.</p>
+
+            <div class="cronograma">
+                <div class="dia">
+                    <h4>Dia 1 - 20/12 (Sexta)</h4>
+                    <ul>
+                        <li>Arvores AVL - Conceitos</li>
+                        <li>Fator de Balanceamento</li>
+                        <li>Rotacoes Simples</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 2 - 21/12 (Sabado)</h4>
+                    <ul>
+                        <li>Arvores AVL - Rotacoes Duplas</li>
+                        <li>Insercao e Remocao</li>
+                        <li>Exercicios AVL</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 3 - 22/12 (Domingo)</h4>
+                    <ul>
+                        <li>Arvore Rubro-Negra - Propriedades</li>
+                        <li>Coloracao e Rotacoes</li>
+                        <li>Casos de Insercao</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 4 - 23/12 (Segunda)</h4>
+                    <ul>
+                        <li>Rubro-Negra - Remocao</li>
+                        <li>RB_DELETE_FIXUP</li>
+                        <li>Exercicios Rubro-Negra</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 5 - 24/12 (Terca)</h4>
+                    <ul>
+                        <li>Arvore B - Conceitos</li>
+                        <li>Grau minimo t</li>
+                        <li>Insercao com Split</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 6 - 25/12 (Natal)</h4>
+                    <ul>
+                        <li>Revisao leve</li>
+                        <li>Flashcards de conceitos</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 7 - 26/12 (Quinta)</h4>
+                    <ul>
+                        <li>Arvore B - Remocao</li>
+                        <li>Exercicios Arvore B</li>
+                        <li>Splay Tree - Conceitos</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 8 - 27/12 (Sexta)</h4>
+                    <ul>
+                        <li>Tabela Hash - Funcao Hash</li>
+                        <li>Tratamento de Colisoes</li>
+                        <li>Encadeamento</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 9 - 28/12 (Sabado)</h4>
+                    <ul>
+                        <li>Hash - Enderecamento Aberto</li>
+                        <li>Rehash Linear/Quadratico</li>
+                        <li>Exercicios Hash</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 10 - 29/12 (Domingo)</h4>
+                    <ul>
+                        <li>Estruturas C++ STL</li>
+                        <li>Vector, Set, Map</li>
+                        <li>Multiset, Bitset</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 11 - 30/12 (Segunda)</h4>
+                    <ul>
+                        <li>STL - Stack, Queue</li>
+                        <li>Priority Queue, Deque</li>
+                        <li>Exercicios STL</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 12 - 31/12 (Reveillon)</h4>
+                    <ul>
+                        <li>Revisao leve</li>
+                        <li>Reler anotacoes</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 13 - 01/01 (Ano Novo)</h4>
+                    <ul>
+                        <li>Descanso</li>
+                        <li>Revisar flashcards</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 14 - 02/01 (Quinta)</h4>
+                    <ul>
+                        <li>Manipulacao de Arquivos</li>
+                        <li>fopen, fread, fwrite</li>
+                        <li>Modos de abertura</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 15 - 03/01 (Sexta)</h4>
+                    <ul>
+                        <li>Compactacao - RLE</li>
+                        <li>Huffman</li>
+                        <li>Shannon-Fano</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 16 - 04/01 (Sabado)</h4>
+                    <ul>
+                        <li>Criptografia</li>
+                        <li>Cifra de Cesar</li>
+                        <li>Substituicao e Transposicao</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 17 - 05/01 (Domingo)</h4>
+                    <ul>
+                        <li>Backtracking - Conceitos</li>
+                        <li>N-Rainhas</li>
+                        <li>Sudoku</li>
+                    </ul>
+                </div>
+
+                <div class="dia">
+                    <h4>Dia 18 - 06/01 (Segunda)</h4>
+                    <ul>
+                        <li>Problema da Mochila</li>
+                        <li>Mochila 0-1 (DP)</li>
+                        <li>Mochila Fracionaria</li>
+                    </ul>
+                </div>
+
+                <div class="dia revisao">
+                    <h4>Dia 19 - 07/01 (Terca)</h4>
+                    <ul>
+                        <li>REVISAO: Arvores</li>
+                        <li>AVL, Rubro-Negra, B</li>
+                        <li>Exercicios mistos</li>
+                    </ul>
+                </div>
+
+                <div class="dia revisao">
+                    <h4>Dia 20 - 08/01 (Quarta)</h4>
+                    <ul>
+                        <li>REVISAO: Hash + STL</li>
+                        <li>Resolver exercicios</li>
+                        <li>Tirar duvidas</li>
+                    </ul>
+                </div>
+
+                <div class="dia revisao">
+                    <h4>Dia 21 - 09/01 (Quinta)</h4>
+                    <ul>
+                        <li>REVISAO: Algoritmos</li>
+                        <li>Backtracking, Mochila</li>
+                        <li>Compactacao</li>
+                    </ul>
+                </div>
+
+                <div class="dia revisao">
+                    <h4>Dia 22 - 10/01 (Sexta)</h4>
+                    <ul>
+                        <li>REVISAO GERAL</li>
+                        <li>Pontos fracos</li>
+                        <li>Exercicios dificeis</li>
+                    </ul>
+                </div>
+
+                <div class="dia revisao">
+                    <h4>Dia 23 - 11/01 (Sabado)</h4>
+                    <ul>
+                        <li>Revisao final leve</li>
+                        <li>Descansar bem</li>
+                        <li>Preparar material</li>
+                    </ul>
+                </div>
+
+                <div class="dia prova">
+                    <h4>Dia 24 - 12/01 (Domingo)</h4>
+                    <ul>
+                        <li>DIA DA PROVA!</li>
+                        <li>Chegar com antecedencia</li>
+                        <li>Boa sorte!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARVORES AVL -->
+        <section id="avl">
+            <h2>2. Arvores AVL</h2>
+
+            <div class="teoria">
+                <h3>Conceitos Fundamentais</h3>
+                <p>Uma <strong>Arvore AVL</strong> e uma Arvore Binaria de Busca (ABB) auto-balanceada onde a diferenca de altura entre as subarvores esquerda e direita de qualquer no e no maximo 1.</p>
+
+                <h4>Fator de Balanceamento (FB)</h4>
+                <div class="formula">
+                    FB(no) = altura(subarvore_direita) - altura(subarvore_esquerda)
+                </div>
+                <p>Valores validos: <strong>-1, 0, +1</strong></p>
+                <ul>
+                    <li><strong>FB = -1:</strong> Subarvore esquerda e mais alta</li>
+                    <li><strong>FB = 0:</strong> Subarvores tem mesma altura</li>
+                    <li><strong>FB = +1:</strong> Subarvore direita e mais alta</li>
+                </ul>
+            </div>
+
+            <div class="teoria">
+                <h3>Rotacoes</h3>
+
+                <h4>Rotacao Simples a Direita (LL)</h4>
+                <p>Quando: FB = -2 e filho esquerdo tem FB = -1 ou 0</p>
+                <div class="arvore-visual">
+        z                       y
+       / \                    /   \
+      y   T4    --->         x     z
+     / \                    / \   / \
+    x   T3                 T1 T2 T3 T4
+   / \
+  T1  T2
+                </div>
+
+                <h4>Rotacao Simples a Esquerda (RR)</h4>
+                <p>Quando: FB = +2 e filho direito tem FB = +1 ou 0</p>
+                <div class="arvore-visual">
+    z                          y
+   / \                       /   \
+  T1  y       --->          z     x
+     / \                   / \   / \
+    T2  x                 T1 T2 T3 T4
+       / \
+      T3  T4
+                </div>
+
+                <h4>Rotacao Dupla Esquerda-Direita (LR)</h4>
+                <p>Quando: FB = -2 e filho esquerdo tem FB = +1</p>
+                <p>Executa: Rotacao esquerda no filho, depois rotacao direita na raiz</p>
+
+                <h4>Rotacao Dupla Direita-Esquerda (RL)</h4>
+                <p>Quando: FB = +2 e filho direito tem FB = -1</p>
+                <p>Executa: Rotacao direita no filho, depois rotacao esquerda na raiz</p>
+            </div>
+
+            <div class="dica">
+                <strong>Dica para identificar a rotacao:</strong><br>
+                1. Se FB = -2: problema no lado esquerdo (L)<br>
+                2. Se FB = +2: problema no lado direito (R)<br>
+                3. Olhe o FB do filho: mesmo sinal = simples, sinal diferente = dupla
+            </div>
+
+            <div class="importante">
+                A complexidade de todas as operacoes em AVL e <strong>O(log n)</strong> no pior caso, pois a arvore sempre se mantem balanceada.
+            </div>
+        </section>
+
+        <!-- ARVORES RUBRO-NEGRA -->
+        <section id="rubro-negra">
+            <h2>3. Arvores Rubro-Negra</h2>
+
+            <div class="teoria">
+                <h3>As 5 Propriedades</h3>
+                <ol>
+                    <li><strong>Todo no e VERMELHO ou PRETO</strong></li>
+                    <li><strong>A raiz e sempre PRETA</strong></li>
+                    <li><strong>Toda folha (NIL) e PRETA</strong></li>
+                    <li><strong>Se um no e VERMELHO, seus filhos sao PRETOS</strong> (nao pode haver dois vermelhos consecutivos)</li>
+                    <li><strong>Todo caminho de um no ate suas folhas descendentes contem o mesmo numero de nos pretos</strong> (altura negra)</li>
+                </ol>
+            </div>
+
+            <div class="teoria">
+                <h3>Insercao - RB_INSERT_FIXUP</h3>
+                <p>Novo no sempre entra como <strong>VERMELHO</strong>. Se violar propriedade 4, corrigir:</p>
+
+                <h4>Caso 1: Tio e VERMELHO</h4>
+                <ul>
+                    <li>Recolorir pai e tio para PRETO</li>
+                    <li>Recolorir avo para VERMELHO</li>
+                    <li>Mover z para o avo e continuar</li>
+                </ul>
+
+                <h4>Caso 2: Tio e PRETO e z e filho direito</h4>
+                <ul>
+                    <li>Rotacao a esquerda no pai</li>
+                    <li>Continua no caso 3</li>
+                </ul>
+
+                <h4>Caso 3: Tio e PRETO e z e filho esquerdo</h4>
+                <ul>
+                    <li>Recolorir pai para PRETO</li>
+                    <li>Recolorir avo para VERMELHO</li>
+                    <li>Rotacao a direita no avo</li>
+                </ul>
+            </div>
+
+            <div class="importante">
+                Na remocao, se o no removido ou seu substituto for PRETO, chamamos <strong>RB_DELETE_FIXUP</strong> para restaurar as propriedades.
+            </div>
+        </section>
+
+        <!-- ARVORE B -->
+        <section id="arvore-b">
+            <h2>4. Arvores B</h2>
+
+            <div class="teoria">
+                <h3>Definicao</h3>
+                <p>Arvore B de <strong>grau minimo t</strong> (ou ordem m = 2t):</p>
+                <ul>
+                    <li>Cada no pode ter de <strong>t-1 a 2t-1</strong> chaves</li>
+                    <li>A raiz pode ter de <strong>1 a 2t-1</strong> chaves</li>
+                    <li>Cada no interno tem de <strong>t a 2t</strong> filhos</li>
+                    <li><strong>Todas as folhas estao no mesmo nivel</strong></li>
+                    <li>Chaves dentro de cada no estao <strong>ordenadas</strong></li>
+                </ul>
+            </div>
+
+            <div class="teoria">
+                <h3>Insercao</h3>
+                <ol>
+                    <li>Encontrar a folha onde inserir</li>
+                    <li>Se a folha tem espaco (< 2t-1 chaves), inserir</li>
+                    <li>Se a folha esta cheia, fazer <strong>SPLIT</strong>:
+                        <ul>
+                            <li>Promover a chave do meio para o pai</li>
+                            <li>Dividir o no em dois</li>
+                        </ul>
+                    </li>
+                    <li>Se o pai tambem ficar cheio, repetir o split</li>
+                </ol>
+            </div>
+
+            <div class="teoria">
+                <h3>Remocao</h3>
+                <p>Casos principais:</p>
+                <ol>
+                    <li><strong>Chave em folha:</strong> remover diretamente (se tiver chaves suficientes)</li>
+                    <li><strong>Chave em no interno:</strong> substituir pelo predecessor ou sucessor</li>
+                    <li><strong>No com poucas chaves:</strong> emprestar do irmao ou fundir nos</li>
+                </ol>
+            </div>
+
+            <div class="dica">
+                Arvores B sao otimizadas para <strong>acesso a disco</strong> pois minimizam o numero de operacoes de I/O. Cada no pode ocupar um bloco de disco inteiro.
+            </div>
+        </section>
+
+        <!-- SPLAY TREE -->
+        <section id="splay">
+            <h2>5. Splay Trees</h2>
+
+            <div class="teoria">
+                <h3>Conceito</h3>
+                <p>Arvore binaria de busca auto-ajustavel onde nos acessados recentemente sao movidos para a raiz atraves da operacao <strong>SPLAY</strong>.</p>
+
+                <h4>Operacoes Splay</h4>
+                <ul>
+                    <li><strong>Zig:</strong> Rotacao simples quando o pai e a raiz</li>
+                    <li><strong>Zig-Zig:</strong> Duas rotacoes na mesma direcao</li>
+                    <li><strong>Zig-Zag:</strong> Duas rotacoes em direcoes opostas</li>
+                </ul>
+            </div>
+
+            <div class="importante">
+                Complexidade amortizada: <strong>O(log n)</strong> por operacao, mesmo que operacoes individuais possam ser O(n).
+            </div>
+        </section>
+
+        <!-- TABELA HASH -->
+        <section id="hash">
+            <h2>6. Tabelas Hash</h2>
+
+            <div class="teoria">
+                <h3>Conceito</h3>
+                <p>Estrutura que mapeia <strong>chaves</strong> para <strong>indices</strong> usando uma funcao de hashing. Permite busca em tempo <strong>O(1)</strong> no caso medio.</p>
+
+                <h4>Funcao Hash</h4>
+                <div class="formula">
+                    h(k) = k mod M
+                </div>
+                <p>Onde M e o tamanho da tabela (preferencialmente primo).</p>
+            </div>
+
+            <div class="teoria">
+                <h3>Tratamento de Colisoes</h3>
+
+                <h4>1. Encadeamento (Hashing Aberto)</h4>
+                <ul>
+                    <li>Cada posicao da tabela aponta para uma lista encadeada</li>
+                    <li>Elementos com mesma hash sao adicionados a lista</li>
+                    <li>Simples de implementar</li>
+                </ul>
+
+                <h4>2. Enderecamento Aberto (Hashing Fechado)</h4>
+                <p>Todos os elementos ficam na propria tabela. Em caso de colisao, procurar proxima posicao livre.</p>
+
+                <p><strong>Rehash Linear:</strong></p>
+                <div class="formula">
+                    rh(k, i) = (k + i) mod M
+                </div>
+
+                <p><strong>Rehash Quadratico:</strong></p>
+                <div class="formula">
+                    rh(k, i) = (k + i²) mod M
+                </div>
+
+                <p><strong>Duplo Hashing:</strong></p>
+                <div class="formula">
+                    rh(k, i) = (h1(k) + i * h2(k)) mod M
+                </div>
+            </div>
+
+            <div class="importante">
+                O <strong>fator de carga</strong> (α = n/M) afeta o desempenho. Manter α < 0.7 para bom desempenho.
+            </div>
+        </section>
+
+        <!-- ESTRUTURAS C++ STL -->
+        <section id="stl">
+            <h2>7. Estruturas C++ STL</h2>
+
+            <div class="teoria">
+                <h3>Vector</h3>
+                <p>Array dinamico com redimensionamento automatico.</p>
+<pre>
+#include &lt;vector&gt;
+vector&lt;int&gt; v;
+v.push_back(10);    // Adiciona no final
+v.pop_back();       // Remove do final
+v[0];               // Acesso por indice
+v.size();           // Tamanho
+v.empty();          // Verifica se vazio
+</pre>
+            </div>
+
+            <div class="teoria">
+                <h3>Set e Multiset</h3>
+                <p><strong>Set:</strong> Conjunto ordenado sem duplicatas (Arvore Rubro-Negra)</p>
+                <p><strong>Multiset:</strong> Permite duplicatas</p>
+<pre>
+#include &lt;set&gt;
+set&lt;int&gt; s;
+s.insert(5);        // Insere elemento
+s.erase(5);         // Remove elemento
+s.find(5);          // Busca elemento
+s.count(5);         // Conta ocorrencias (0 ou 1 em set)
+</pre>
+            </div>
+
+            <div class="teoria">
+                <h3>Map</h3>
+                <p>Dicionario chave-valor ordenado por chave.</p>
+<pre>
+#include &lt;map&gt;
+map&lt;string, int&gt; m;
+m["chave"] = 10;    // Insere/atualiza
+m.find("chave");    // Busca
+m.erase("chave");   // Remove
+</pre>
+            </div>
+
+            <div class="teoria">
+                <h3>Stack, Queue e Priority Queue</h3>
+<pre>
+#include &lt;stack&gt;
+#include &lt;queue&gt;
+
+stack&lt;int&gt; pilha;
+pilha.push(10);     // Empilha
+pilha.pop();        // Desempilha
+pilha.top();        // Topo
+
+queue&lt;int&gt; fila;
+fila.push(10);      // Enfileira
+fila.pop();         // Desenfileira
+fila.front();       // Primeiro
+
+priority_queue&lt;int&gt; pq;  // Max-heap por padrao
+pq.push(10);
+pq.top();           // Maior elemento
+</pre>
+            </div>
+
+            <div class="teoria">
+                <h3>Bitset</h3>
+                <p>Vetor de bits com operacoes logicas eficientes.</p>
+<pre>
+#include &lt;bitset&gt;
+bitset&lt;8&gt; b("10101010");
+b.count();          // Quantidade de 1s
+b.flip();           // Inverte todos
+b[0];               // Acesso ao bit
+b &amp; other;          // AND
+b | other;          // OR
+b ^ other;          // XOR
+</pre>
+            </div>
+        </section>
+
+        <!-- MANIPULACAO DE ARQUIVOS -->
+        <section id="arquivos">
+            <h2>8. Manipulacao de Arquivos em C</h2>
+
+            <div class="teoria">
+                <h3>Funcoes Principais</h3>
+
+<pre>
+FILE *fp;
+
+// Abrir arquivo
+fp = fopen("arquivo.txt", "r");   // Leitura
+fp = fopen("arquivo.txt", "w");   // Escrita (sobrescreve)
+fp = fopen("arquivo.txt", "a");   // Append
+fp = fopen("arquivo.bin", "rb");  // Binario leitura
+fp = fopen("arquivo.bin", "wb");  // Binario escrita
+
+// Verificar se abriu
+if (fp == NULL) {
+    printf("Erro ao abrir arquivo!\n");
+    return 1;
+}
+
+// Leitura e Escrita
+fscanf(fp, "%d", &amp;num);           // Leitura formatada
+fprintf(fp, "%d\n", num);         // Escrita formatada
+fgets(linha, 100, fp);            // Le linha
+fputs(linha, fp);                 // Escreve linha
+
+// Binario
+fread(&amp;dado, sizeof(dado), 1, fp);
+fwrite(&amp;dado, sizeof(dado), 1, fp);
+
+// Posicionamento
+fseek(fp, offset, SEEK_SET);      // Inicio
+fseek(fp, offset, SEEK_CUR);      // Atual
+fseek(fp, offset, SEEK_END);      // Fim
+ftell(fp);                        // Posicao atual
+rewind(fp);                       // Volta ao inicio
+
+// Fechar
+fclose(fp);
+</pre>
+            </div>
+        </section>
+
+        <!-- COMPACTACAO -->
+        <section id="compactacao">
+            <h2>9. Compactacao de Arquivos</h2>
+
+            <div class="teoria">
+                <h3>RLE (Run-Length Encoding)</h3>
+                <p>Substitui sequencias repetidas por (caractere, contagem).</p>
+                <div class="formula">
+                    AAAABBBCC → A4B3C2
+                </div>
+                <p>Eficiente para dados com muitas repeticoes consecutivas.</p>
+            </div>
+
+            <div class="teoria">
+                <h3>Huffman</h3>
+                <ol>
+                    <li>Calcular frequencia de cada simbolo</li>
+                    <li>Criar no folha para cada simbolo</li>
+                    <li>Repetir ate sobrar um no:
+                        <ul>
+                            <li>Remover os dois nos de menor frequencia</li>
+                            <li>Criar novo no com esses como filhos</li>
+                            <li>Frequencia = soma das frequencias</li>
+                        </ul>
+                    </li>
+                    <li>Atribuir 0 para esquerda, 1 para direita</li>
+                </ol>
+
+                <div class="dica">
+                    Simbolos mais frequentes ficam mais perto da raiz (codigos menores).
+                </div>
+            </div>
+
+            <div class="teoria">
+                <h3>Shannon-Fano</h3>
+                <ol>
+                    <li>Ordenar simbolos por frequencia (decrescente)</li>
+                    <li>Dividir em dois grupos com somas de frequencias mais proximas possivel</li>
+                    <li>Atribuir 0 ao primeiro grupo, 1 ao segundo</li>
+                    <li>Repetir recursivamente em cada grupo</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CRIPTOGRAFIA -->
+        <section id="criptografia">
+            <h2>10. Criptografia</h2>
+
+            <div class="teoria">
+                <h3>Cifra de Cesar</h3>
+                <p>Desloca cada letra do alfabeto por uma quantidade fixa.</p>
+                <div class="formula">
+                    C = (P + K) mod 26<br>
+                    P = (C - K) mod 26
+                </div>
+                <p>Exemplo com K=3: ABC → DEF</p>
+            </div>
+
+            <div class="teoria">
+                <h3>Cifra de Substituicao</h3>
+                <p>Cada letra e substituida por outra de acordo com uma tabela de mapeamento.</p>
+            </div>
+
+            <div class="teoria">
+                <h3>Cifra de Transposicao</h3>
+                <p>As letras sao reorganizadas de acordo com um padrao (ex: colunas de uma matriz).</p>
+            </div>
+        </section>
+
+        <!-- BACKTRACKING -->
+        <section id="backtracking">
+            <h2>11. Backtracking</h2>
+
+            <div class="teoria">
+                <h3>Conceito</h3>
+                <p>Tecnica de busca exaustiva que <strong>desiste</strong> de uma solucao parcial assim que detecta que ela nao pode levar a uma solucao valida.</p>
+
+                <h4>Estrutura Geral</h4>
+<pre>
+void backtrack(estado) {
+    if (estado e solucao) {
+        processar solucao;
+        return;
+    }
+
+    for (cada escolha possivel) {
+        if (escolha e valida) {
+            fazer escolha;
+            backtrack(novo estado);
+            desfazer escolha;  // BACKTRACK
+        }
+    }
+}
+</pre>
+            </div>
+
+            <div class="teoria">
+                <h3>Problema das N-Rainhas</h3>
+                <p>Posicionar N rainhas em um tabuleiro NxN sem que se ataquem.</p>
+<pre>
+bool isSafe(int board[N][N], int row, int col) {
+    // Verifica coluna acima
+    for (int i = 0; i < row; i++)
+        if (board[i][col]) return false;
+
+    // Verifica diagonal superior esquerda
+    for (int i = row, j = col; i >= 0 && j >= 0; i--, j--)
+        if (board[i][j]) return false;
+
+    // Verifica diagonal superior direita
+    for (int i = row, j = col; i >= 0 && j < N; i--, j++)
+        if (board[i][j]) return false;
+
+    return true;
+}
+
+bool solveNQueens(int board[N][N], int row) {
+    if (row >= N) return true;  // Todas posicionadas
+
+    for (int col = 0; col < N; col++) {
+        if (isSafe(board, row, col)) {
+            board[row][col] = 1;
+            if (solveNQueens(board, row + 1)) return true;
+            board[row][col] = 0;  // Backtrack
+        }
+    }
+    return false;
+}
+</pre>
+            </div>
+
+            <div class="teoria">
+                <h3>Sudoku</h3>
+<pre>
+bool isSafe(int grid[9][9], int row, int col, int num) {
+    // Verifica linha
+    for (int x = 0; x < 9; x++)
+        if (grid[row][x] == num) return false;
+
+    // Verifica coluna
+    for (int x = 0; x < 9; x++)
+        if (grid[x][col] == num) return false;
+
+    // Verifica bloco 3x3
+    int startRow = row - row % 3;
+    int startCol = col - col % 3;
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++)
+            if (grid[i + startRow][j + startCol] == num)
+                return false;
+
+    return true;
+}
+
+bool solveSudoku(int grid[9][9]) {
+    int row, col;
+    if (!findUnassigned(grid, row, col))
+        return true;  // Completo!
+
+    for (int num = 1; num <= 9; num++) {
+        if (isSafe(grid, row, col, num)) {
+            grid[row][col] = num;
+            if (solveSudoku(grid)) return true;
+            grid[row][col] = 0;  // Backtrack
+        }
+    }
+    return false;
+}
+</pre>
+            </div>
+        </section>
+
+        <!-- PROBLEMA DA MOCHILA -->
+        <section id="mochila">
+            <h2>12. Problema da Mochila</h2>
+
+            <div class="teoria">
+                <h3>Mochila 0-1 (Programacao Dinamica)</h3>
+                <p>Cada item pode ser incluido <strong>inteiro ou nao</strong> (0 ou 1).</p>
+
+                <div class="formula">
+                    dp[i][w] = max(dp[i-1][w], dp[i-1][w-peso[i]] + valor[i])
+                </div>
+
+<pre>
+int knapsack01(int W, int peso[], int valor[], int n) {
+    int dp[n+1][W+1];
+
+    for (int i = 0; i <= n; i++) {
+        for (int w = 0; w <= W; w++) {
+            if (i == 0 || w == 0)
+                dp[i][w] = 0;
+            else if (peso[i-1] <= w)
+                dp[i][w] = max(valor[i-1] + dp[i-1][w-peso[i-1]],
+                               dp[i-1][w]);
+            else
+                dp[i][w] = dp[i-1][w];
+        }
+    }
+    return dp[n][W];
+}
+</pre>
+                <p>Complexidade: <strong>O(n * W)</strong></p>
+            </div>
+
+            <div class="teoria">
+                <h3>Mochila Fracionaria (Algoritmo Guloso)</h3>
+                <p>Itens podem ser <strong>fracionados</strong>.</p>
+
+                <ol>
+                    <li>Calcular <strong>valor/peso</strong> de cada item</li>
+                    <li>Ordenar por valor/peso (decrescente)</li>
+                    <li>Adicionar itens na ordem ate encher a mochila</li>
+                    <li>Se necessario, adicionar fracao do ultimo item</li>
+                </ol>
+
+<pre>
+double knapsackFrac(int W, int peso[], int valor[], int n) {
+    // Criar array de itens com valor/peso
+    Item itens[n];
+    for (int i = 0; i < n; i++) {
+        itens[i].peso = peso[i];
+        itens[i].valor = valor[i];
+        itens[i].ratio = (double)valor[i] / peso[i];
+    }
+
+    // Ordenar por ratio decrescente
+    sort(itens, itens + n, compareRatio);
+
+    double valorTotal = 0;
+    int pesoAtual = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (pesoAtual + itens[i].peso <= W) {
+            // Adiciona item inteiro
+            pesoAtual += itens[i].peso;
+            valorTotal += itens[i].valor;
+        } else {
+            // Adiciona fracao
+            int resto = W - pesoAtual;
+            valorTotal += itens[i].ratio * resto;
+            break;
+        }
+    }
+
+    return valorTotal;
+}
+</pre>
+                <p>Complexidade: <strong>O(n log n)</strong> (dominada pela ordenacao)</p>
+            </div>
+        </section>
+
+        <!-- EXERCICIOS RESOLVIDOS -->
+        <section id="exercicios-resolvidos">
+            <h2>13. Exercicios Resolvidos</h2>
+
+            <div class="exercicio">
+                <h4>Exercicio 1: AVL - Construir arvore</h4>
+                <p>Insira os elementos 10, 20, 30, 40, 50, 25 em uma arvore AVL vazia, mostrando as rotacoes.</p>
+            </div>
+
+            <div class="resolucao">
+                <h5>Resolucao:</h5>
+                <div class="arvore-visual">
+Passo 1: Inserir 10
+    10
+
+Passo 2: Inserir 20
+    10
+      \
+       20
+
+Passo 3: Inserir 30 (FB=+2, Rotacao Esquerda)
+    10              20
+      \            /  \
+       20   -->  10    30
+         \
+          30
+
+Passo 4: Inserir 40
+        20
+       /  \
+     10    30
+             \
+              40
+
+Passo 5: Inserir 50 (FB=+2 no 30, Rotacao Esquerda)
+        20                  20
+       /  \                /  \
+     10    30    -->     10    40
+             \                /  \
+              40            30    50
+                \
+                 50
+
+Passo 6: Inserir 25
+        20
+       /  \
+     10    40
+          /  \
+        30    50
+        /
+       25
+
+Arvore Final:
+           20
+         /    \
+       10      40
+              /  \
+            30    50
+            /
+           25
+                </div>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio 2: Tabela Hash com Encadeamento</h4>
+                <p>Insira as chaves 35, 99, 27, 18, 65, 45 em uma tabela hash de tamanho 6 usando h(k) = k mod 6. Use encadeamento.</p>
+            </div>
+
+            <div class="resolucao">
+                <h5>Resolucao:</h5>
+                <table>
+                    <tr>
+                        <th>Indice</th>
+                        <th>h(k)</th>
+                        <th>Lista Encadeada</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>18 mod 6 = 0</td>
+                        <td>18</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>27 mod 6 = 3, 99 mod 6 = 3, 45 mod 6 = 3</td>
+                        <td>27 → 99 → 45</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>35 mod 6 = 5, 65 mod 6 = 5</td>
+                        <td>35 → 65</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio 3: Tabela Hash com Enderecamento</h4>
+                <p>Insira as mesmas chaves 35, 99, 27, 18, 65, 45 usando enderecamento com rehash linear.</p>
+            </div>
+
+            <div class="resolucao">
+                <h5>Resolucao:</h5>
+                <p>rh(k, i) = (k + i) mod 6</p>
+                <table>
+                    <tr>
+                        <th>Chave</th>
+                        <th>h(k)</th>
+                        <th>Tentativas</th>
+                        <th>Posicao Final</th>
+                    </tr>
+                    <tr>
+                        <td>35</td>
+                        <td>35 mod 6 = 5</td>
+                        <td>5 (livre)</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>99</td>
+                        <td>99 mod 6 = 3</td>
+                        <td>3 (livre)</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>27</td>
+                        <td>27 mod 6 = 3</td>
+                        <td>3 (ocupado), 4 (livre)</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>18 mod 6 = 0</td>
+                        <td>0 (livre)</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>65</td>
+                        <td>65 mod 6 = 5</td>
+                        <td>5 (ocupado), 0 (ocupado), 1 (livre)</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>45</td>
+                        <td>45 mod 6 = 3</td>
+                        <td>3 (ocupado), 4 (ocupado), 5 (ocupado), 0 (ocupado), 1 (ocupado), 2 (livre)</td>
+                        <td>2</td>
+                    </tr>
+                </table>
+                <p><strong>Tabela Final:</strong> [18, 65, 45, 99, 27, 35]</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio 4: Arvore B - Construcao</h4>
+                <p>Construa uma arvore B de grau minimo t=3 inserindo: 1, 12, 8, 2, 25, 6, 14, 28, 17, 7, 52, 16, 48, 68, 3, 26, 29, 53, 55, 45, 70, 24, 5, 56.</p>
+            </div>
+
+            <div class="resolucao">
+                <h5>Resolucao:</h5>
+                <p>Com t=3: cada no pode ter de 2 a 5 chaves (exceto raiz: 1 a 5).</p>
+                <p>Este exercicio e extenso - acompanhe o processo de split quando um no atinge 6 chaves (2t).</p>
+                <p>Conceitos-chave: quando inserir a 6a chave, promover a mediana e dividir.</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio 5: Rubro-Negra</h4>
+                <p>Apos a insercao dos elementos 41, 38, 31, 12, 19 e 8 em uma arvore rubro negra faca a remocao dos elementos 19 e 8.</p>
+            </div>
+
+            <div class="resolucao">
+                <h5>Resolucao:</h5>
+                <p>Construcao passo a passo aplicando as regras de RB_INSERT_FIXUP quando necessario, e depois RB_DELETE_FIXUP na remocao.</p>
+                <p>Lembre-se: novos nos entram VERMELHOS, a raiz e sempre PRETA.</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio 6: Mochila 0-1</h4>
+                <p>Capacidade W=50 kg. Itens: (peso=10, valor=60), (peso=20, valor=100), (peso=30, valor=120). Qual o valor maximo?</p>
+            </div>
+
+            <div class="resolucao">
+                <h5>Resolucao:</h5>
+                <p>Construindo a tabela dp:</p>
+                <table>
+                    <tr>
+                        <th>Item\Cap</th>
+                        <th>0</th>
+                        <th>10</th>
+                        <th>20</th>
+                        <th>30</th>
+                        <th>40</th>
+                        <th>50</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>1 (10kg, $60)</td>
+                        <td>0</td>
+                        <td>60</td>
+                        <td>60</td>
+                        <td>60</td>
+                        <td>60</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td>2 (20kg, $100)</td>
+                        <td>0</td>
+                        <td>60</td>
+                        <td>100</td>
+                        <td>160</td>
+                        <td>160</td>
+                        <td>160</td>
+                    </tr>
+                    <tr>
+                        <td>3 (30kg, $120)</td>
+                        <td>0</td>
+                        <td>60</td>
+                        <td>100</td>
+                        <td>160</td>
+                        <td>180</td>
+                        <td><strong>220</strong></td>
+                    </tr>
+                </table>
+                <p><strong>Resposta: $220</strong> (itens 1 e 2: 10+20=30kg, 60+100+120=220... na verdade itens 2 e 3: 20+30=50kg)</p>
+                <p>Corrigindo: Item 2 (20kg, $100) + Item 3 (30kg, $120) = 50kg, $220</p>
+            </div>
+        </section>
+
+        <!-- EXERCICIOS EXTRAS -->
+        <section id="exercicios-extras">
+            <h2>14. Exercicios Extras de Treinamento</h2>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 1: AVL</h4>
+                <p>Construa uma arvore AVL inserindo: 50, 25, 75, 10, 30, 60, 80, 5, 15, 27, 55, 1. Mostre cada rotacao.</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 2: AVL - Remocao</h4>
+                <p>Dada a arvore AVL do exercicio anterior, remova os elementos 80, 75 e 60.</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 3: Hash</h4>
+                <p>Dada uma tabela hash de tamanho 11, insira as chaves: 23, 45, 67, 89, 12, 34, 56, 78, 90 usando:</p>
+                <ol type="a">
+                    <li>Encadeamento</li>
+                    <li>Enderecamento com rehash linear</li>
+                    <li>Enderecamento com rehash quadratico</li>
+                </ol>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 4: Arvore B</h4>
+                <p>Construa uma arvore B de grau minimo t=2 (ordem 4) inserindo: 10, 20, 5, 6, 12, 30, 7, 17.</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 5: Rubro-Negra</h4>
+                <p>Insira os elementos 7, 3, 18, 10, 22, 8, 11, 26, 2, 6 em uma arvore rubro-negra vazia.</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 6: Huffman</h4>
+                <p>Construa a arvore de Huffman para o texto "ABRACADABRA". Qual a codificacao de cada letra?</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 7: N-Rainhas</h4>
+                <p>Implemente o algoritmo de backtracking para resolver o problema das 8 rainhas. Quantas solucoes existem?</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 8: Mochila Fracionaria</h4>
+                <p>Capacidade W=60 kg. Itens: (15kg, $45), (20kg, $50), (10kg, $35), (25kg, $100). Qual o valor maximo usando o algoritmo guloso?</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 9: STL</h4>
+                <p>Implemente um programa que le N numeros e imprime os K maiores usando priority_queue.</p>
+            </div>
+
+            <div class="exercicio">
+                <h4>Exercicio Extra 10: Sudoku</h4>
+                <p>Implemente o algoritmo de backtracking para resolver Sudoku. Teste com um tabuleiro parcialmente preenchido.</p>
+            </div>
+        </section>
+
+        <!-- CHECKLIST FINAL -->
+        <section id="checklist">
+            <h2>15. Checklist de Revisao Final</h2>
+            <p>Marque os topicos que voce ja domina:</p>
+
+            <h3>Arvores Balanceadas</h3>
+            <div class="checkbox-item">
+                <input type="checkbox" id="avl1">
+                <label for="avl1">AVL - Calculo do Fator de Balanceamento</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="avl2">
+                <label for="avl2">AVL - Rotacao Simples a Direita</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="avl3">
+                <label for="avl3">AVL - Rotacao Simples a Esquerda</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="avl4">
+                <label for="avl4">AVL - Rotacao Dupla LR</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="avl5">
+                <label for="avl5">AVL - Rotacao Dupla RL</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="rb1">
+                <label for="rb1">Rubro-Negra - 5 Propriedades</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="rb2">
+                <label for="rb2">Rubro-Negra - Casos de Insercao</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="rb3">
+                <label for="rb3">Rubro-Negra - Remocao</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="b1">
+                <label for="b1">Arvore B - Propriedades e grau minimo</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="b2">
+                <label for="b2">Arvore B - Insercao com Split</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="b3">
+                <label for="b3">Arvore B - Remocao</label>
+            </div>
+
+            <h3>Tabelas Hash</h3>
+            <div class="checkbox-item">
+                <input type="checkbox" id="hash1">
+                <label for="hash1">Funcao Hash</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="hash2">
+                <label for="hash2">Encadeamento</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="hash3">
+                <label for="hash3">Enderecamento - Rehash Linear</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="hash4">
+                <label for="hash4">Enderecamento - Rehash Quadratico</label>
+            </div>
+
+            <h3>Estruturas C++ STL</h3>
+            <div class="checkbox-item">
+                <input type="checkbox" id="stl1">
+                <label for="stl1">Vector</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="stl2">
+                <label for="stl2">Set e Multiset</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="stl3">
+                <label for="stl3">Map</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="stl4">
+                <label for="stl4">Bitset</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="stl5">
+                <label for="stl5">Stack, Queue, Priority Queue</label>
+            </div>
+
+            <h3>Algoritmos</h3>
+            <div class="checkbox-item">
+                <input type="checkbox" id="alg1">
+                <label for="alg1">Backtracking - Conceito</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="alg2">
+                <label for="alg2">Backtracking - N-Rainhas</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="alg3">
+                <label for="alg3">Backtracking - Sudoku</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="alg4">
+                <label for="alg4">Mochila 0-1 (DP)</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="alg5">
+                <label for="alg5">Mochila Fracionaria (Guloso)</label>
+            </div>
+
+            <h3>Outros</h3>
+            <div class="checkbox-item">
+                <input type="checkbox" id="out1">
+                <label for="out1">Manipulacao de Arquivos em C</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="out2">
+                <label for="out2">Compactacao - RLE</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="out3">
+                <label for="out3">Compactacao - Huffman</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="out4">
+                <label for="out4">Compactacao - Shannon-Fano</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="out5">
+                <label for="out5">Criptografia Basica</label>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Roteiro de Estudos - AED III | IFSULDEMINAS</p>
+        <p>Boa sorte na prova! Voce consegue!</p>
+    </footer>
+
+    <a href="#sumario" class="back-to-top">^</a>
+
+    <script>
+        // Salvar checkboxes no localStorage
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') checkbox.checked = true;
+
+            checkbox.addEventListener('change', () => {
+                localStorage.setItem(checkbox.id, checkbox.checked);
+            });
+        });
+    </script>
+</body>
+</html>

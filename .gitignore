@@ -62,3 +62,6 @@ aed3-website/
 
 # Duplicate gitignore from migration
 .gitignore.nextjs
+
+# Compiled binaries
+*.out
